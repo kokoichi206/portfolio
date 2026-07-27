@@ -1,65 +1,22 @@
 # CLAUDE.md
 
-## WHY - プロジェクトの目的
+ソフトウェアエンジニア kokoichi206 のポートフォリオサイト。Bento Grid のシングルページ構成。
 
-ソフトウェアエンジニア Takahiro Tominaga (kokoichi206) のポートフォリオサイト。
-Bento Grid + ダークモードデフォルトのシングルページ構成。
+## 非自明な前提
 
-## WHAT - 技術スタック
+- コンテンツは `data/*.json` に集約する。表示する文言・プロジェクト・経歴の追加や修正は、コンポーネントではなくこの JSON を編集する。
+- Astro の static output に依存する。`astro.config.mjs` に `output` 指定が無く既定の static で動いているため、SSR・API ルート・実行時のサーバー処理を持ち込まない。
+- React はインタラクションを持つものだけ island 化する。現在 `client:load` を付けているのは `Header` のみで、`ThemeToggle` はその内側にある。
+- JSON データの型は `src/types/data.ts` に定義する。`as` キャストは `src/pages/index.astro` の JSON 読み込み箇所だけ許容する（lint では禁止していない）。
+- カスタム CSS は `src/styles/global.css` にまとめる。コンポーネント側は Tailwind ユーティリティで書く。
 
-Astro 6 (Static) / React 19 (islands) / TypeScript / Tailwind CSS 4 / pnpm 10
+## 外部サービス
 
-- Lint: oxlint
-- Format: oxfmt
-- Test: Vitest + Testing Library
-- Deploy: Vercel
-- Domain: kokoichi0206.work (Cloudflare DNS)
+- デプロイは Vercel。`main` への push が本番、PR がプレビューになる。リポジトリ内に Vercel の設定ファイルは無く、挙動はダッシュボード側の設定で決まる。
+- 独自ドメインの DNS は Cloudflare で管理しており、リポジトリからは変更できない。
 
-## ディレクトリ構造
+## 参照先
 
-```
-data/              # コンテンツ JSON (profile, skills, certs, experience, projects, writing)
-src/
-  components/      # React コンポーネント (islands)
-  layouts/         # Astro レイアウト
-  pages/           # Astro ページ (/, /404)
-  styles/          # global.css (Tailwind + テーマ変数)
-  types/           # TypeScript 型定義
-```
-
-## HOW - 開発コマンド
-
-```bash
-pnpm dev          # 開発サーバー
-pnpm build        # 本番ビルド
-pnpm lint         # oxlint
-pnpm fmt          # oxfmt (自動修正)
-pnpm fmt:check    # oxfmt (チェックのみ)
-pnpm check        # astro type check
-pnpm test         # vitest
-```
-
-## 設計方針
-
-- **Static Site**: Astro の static output。サーバーサイド処理なし
-- **React Islands**: インタラクティブなコンポーネントのみ `client:load` で hydrate (ThemeToggle, Header)
-- **データ管理**: `data/*.json` に全コンテンツを集約。更新は JSON 編集 → push → 自動デプロイ
-- **テーマ**: ダークモードデフォルト。CSS 変数の上書きでライトモード対応 (`html.light`)
-- **アクセントカラー**: `#F19DB5` (桜ピンク) → Tailwind `sakura-50` ~ `sakura-900`
-
-## コーディングルール
-
-- **言語**: 日本語でコミュニケーション
-- **コンポーネント**: React は `.tsx`、ページ・レイアウトは `.astro`
-- **スタイル**: Tailwind ユーティリティクラス優先。カスタム CSS は `global.css` に最小限
-- **型**: `src/types/data.ts` で JSON データの型を定義。`as` キャストは `index.astro` のデータ読み込み時のみ許容
-- **変更前に確認**: `pnpm fmt && pnpm lint && pnpm check && pnpm test && pnpm build` が全て通ること
-
-## 詳細ドキュメント
-
-- **コンポーネント設計**: [.claude/rules/component-patterns.md](.claude/rules/component-patterns.md)
-- **テーマシステム**: [.claude/rules/theme-system.md](.claude/rules/theme-system.md)
-
-## Skills (Claude Code カスタムコマンド)
-
-- `/update-data {profile|skill|cert|experience|project|writing}` — data/\*.json のコンテンツ更新ガイド付きで実行
+- コンポーネント設計: [.claude/rules/component-patterns.md](.claude/rules/component-patterns.md)
+- テーマシステム（ダークモード既定、CSS 変数を `html.light` で上書きしてライト対応）: [.claude/rules/theme-system.md](.claude/rules/theme-system.md)
+- 開発コマンド: `package.json` の scripts
