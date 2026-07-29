@@ -1,5 +1,5 @@
 ---
-globs:
+paths:
   - src/components/**
   - src/pages/**
 ---
@@ -30,7 +30,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => { ... };
 
 ## client ディレクティブ
 
-- `client:load` — ページ読み込み時に即 hydrate (Header, ThemeToggle)
+- `client:load` — ページ読み込み時に即 hydrate。付いているのは `Header` のみで、`ThemeToggle` はその子として一緒に hydrate される
 - `client:visible` — ビューポートに入ったら hydrate (将来のアニメーション用)
 - ディレクティブなしの React コンポーネントは SSR のみ (HTML だけ出力)
 
