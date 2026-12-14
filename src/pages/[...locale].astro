@@ -11,6 +11,8 @@ import { SectionHeading } from "../components/SectionHeading";
 
 import type { Profile, Skills, Certification, Experience, Project, WritingStats } from "../types/data";
 
+import { defaultLocale, homePath, locales } from "../i18n";
+import ui from "../../data/ui.json";
 import profileData from "../../data/profile.json";
 import skillsData from "../../data/skills.json";
 import certsData from "../../data/certifications.json";
@@ -18,36 +20,59 @@ import experienceData from "../../data/experience.json";
 import projectsData from "../../data/projects.json";
 import writingData from "../../data/writing.json";
 
-const profile = profileData as Profile;
+export const getStaticPaths = () =>
+  locales.map((locale) => ({
+    params: { locale: locale === defaultLocale ? undefined : locale },
+    props: { locale },
+  }));
+
+const { locale } = Astro.props;
+const labels = ui[locale];
+const profile: Profile = { ...profileData, ...profileData[locale] };
 const skills = skillsData as Skills;
-const certs = certsData as Certification[];
-const experiences = experienceData as Experience[];
-const projects = projectsData as Project[];
-const writing = writingData as WritingStats;
+const certs: Certification[] = certsData.map(({ name, ...cert }) => ({ ...cert, name: name[locale] }));
+const experiences: Experience[] = experienceData.map(({ company, role, description, ...job }) => ({
+  ...job,
+  company: company[locale],
+  role: role[locale],
+  description: description[locale],
+}));
+const projects = projectsData.map(({ description, ...project }) => ({
+  ...project,
+  description: description[locale],
+})) as Project[];
+const writing: WritingStats = writingData;
 ---
 
-<Layout title="kokoichi206 | Software Engineer">
-  <Header client:load />
+<Layout locale={locale} title={labels.title} description={labels.description}>
+  <Fragment slot="alternate">
+    {locales.map((lang) => (
+      <link rel="alternate" hreflang={lang} href={new URL(homePath(lang), Astro.site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(homePath(defaultLocale), Astro.site)} />
+  </Fragment>
+  <Header client:load locale={locale} sections={labels.sections} theme={labels.theme} />
 
   <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <!-- Hero -->
-    <HeroSection profile={profile} />
+    <HeroSection profile={profile} labels={labels.hero} blogLabel={labels.writing.hatena} />
 
     <!-- Skills (Bento Grid) -->
-    <section id="skills" class="py-8">
-      <SectionHeading title="Skills" subtitle="Technologies I work with" />
+    <section id="skills" class="scroll-mt-16 py-8">
+      <SectionHeading {...labels.sections.skills} />
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <SkillsCard skills={skills} />
+        <SkillsCard skills={skills} labels={labels.skills} />
         <CertsCard
           certs={certs}
-          extra={{ label: "Education", value: profile.education }}
+          title={labels.skills.certifications}
+          extra={{ label: labels.skills.education, value: profile.education }}
         />
       </div>
     </section>
 
     <!-- Projects -->
-    <section id="projects" class="py-8">
-      <SectionHeading title="Projects" subtitle="Open source and personal projects" />
+    <section id="projects" class="scroll-mt-16 py-8">
+      <SectionHeading {...labels.sections.projects} />
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard project={project} />
@@ -56,15 +81,16 @@ const writing = writingData as WritingStats;
     </section>
 
     <!-- Experience -->
-    <section id="experience" class="py-8">
-      <SectionHeading title="Experience" subtitle="Career timeline" />
+    <section id="experience" class="scroll-mt-16 py-8">
+      <SectionHeading {...labels.sections.experience} />
       <ExperienceCard experiences={experiences} />
     </section>
 
     <!-- Writing -->
-    <section id="writing" class="py-8">
-      <SectionHeading title="Writing" subtitle="Technical articles and learning" />
+    <section id="writing" class="scroll-mt-16 py-8">
+      <SectionHeading {...labels.sections.writing} />
       <WritingSection
+        labels={labels.writing}
         hatenaCount={writing.stats.hatenaCount}
         zennCount={writing.stats.zennCount}
         tilCategories={writing.stats.tilCategories}
@@ -94,7 +120,7 @@ const writing = writingData as WritingStats;
           &copy; {new Date().getFullYear()} kokoichi206
         </p>
         <a href={profile.links.source} target="_blank" rel="noopener noreferrer" class="text-xs text-neutral-500 transition-colors hover:text-sakura-400">
-          Source Code
+          {labels.source}
         </a>
       </div>
     </div>

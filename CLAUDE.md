@@ -7,7 +7,7 @@
 - コンテンツは `data/*.json` に集約する。表示する文言・プロジェクト・経歴の追加や修正は、コンポーネントではなくこの JSON を編集する。
 - Astro の static output に依存する。`astro.config.mjs` に `output` 指定が無く既定の static で動いているため、SSR・API ルート・実行時のサーバー処理を持ち込まない。
 - React はインタラクションを持つものだけ island 化する。現在 `client:load` を付けているのは `Header` のみで、`ThemeToggle` はその内側にある。
-- JSON データの型は `src/types/data.ts` に定義する。`as` キャストは `src/pages/index.astro` の JSON 読み込み箇所だけ許容する（lint では禁止していない）。
+- JSON データの型は `src/types/data.ts` に定義する。`as` キャストは `src/pages/[...locale].astro` の JSON 読み込み箇所だけ許容する（lint では禁止していない）。
 - カスタム CSS は `src/styles/global.css` にまとめる。コンポーネント側は Tailwind ユーティリティで書く。
 
 ## 外部サービス

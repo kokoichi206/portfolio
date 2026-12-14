@@ -1,3 +1,4 @@
+import type { Labels } from "../types/data";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 
 /**
@@ -37,7 +38,11 @@ html[data-transition="dark"]::view-transition-old(root)  { z-index: 9999; }
 html[data-transition="dark"]::view-transition-new(root)  { z-index: 1; }
 `;
 
-export const ThemeToggle = () => {
+interface ThemeToggleProps {
+  labels: Labels["theme"];
+}
+
+export const ThemeToggle = ({ labels }: ThemeToggleProps) => {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const isAnimating = useRef(false);
 
@@ -119,7 +124,7 @@ export const ThemeToggle = () => {
   return (
     <button
       onClick={toggle}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      aria-label={theme === "dark" ? labels.light : labels.dark}
       className="rounded-full p-2 transition-colors hover:bg-neutral-800 dark:hover:bg-neutral-800"
     >
       {theme === "dark" ? (
