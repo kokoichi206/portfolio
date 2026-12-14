@@ -1,28 +1,40 @@
 [
   {
     "name": "koto",
-    "description": "GitHub PR 連携の高速 TUI Todo マネージャー。ターミナルから離れずにタスク管理。",
+    "description": {
+      "en": "A fast terminal task manager that integrates with GitHub pull requests.",
+      "ja": "GitHub PR 連携の高速 TUI Todo マネージャー。ターミナルから離れずにタスク管理。"
+    },
     "tech": ["Rust"],
     "github": "https://github.com/kokoichi206/koto",
     "tier": 1
   },
   {
     "name": "cc-sakura-line",
-    "description": "Claude Code 用のミニマルで美しい statusline。Rust 製。",
+    "description": {
+      "en": "A minimalist status line for Claude Code, written in Rust.",
+      "ja": "Claude Code 用のミニマルで美しいステータスライン。Rust 製。"
+    },
     "tech": ["Rust"],
     "github": "https://github.com/kokoichi206/cc-sakura-line",
     "tier": 1
   },
   {
     "name": "envmarker",
-    "description": "開発/ステージング/本番環境をカラーラベルで識別するブラウザ拡張。Chrome, Firefox, Safari, Edge 対応。",
+    "description": {
+      "en": "A browser extension that color-codes development, staging, and production environments in Chrome, Firefox, Safari, and Edge.",
+      "ja": "開発・ステージング・本番環境を色分けして表示するブラウザ拡張。Chrome、Firefox、Safari、Edge に対応。"
+    },
     "tech": ["TypeScript"],
     "github": "https://github.com/kokoichi206/context-marker-extension",
     "tier": 2
   },
   {
     "name": "dotfiles",
-    "description": "Neovim + zsh 中心の開発環境設定。日々アップデート中。",
+    "description": {
+      "en": "My Neovim and zsh setup. I tweak it daily.",
+      "ja": "Neovim + zsh 中心の開発環境設定。日々アップデート中。"
+    },
     "tech": ["Lua", "Shell"],
     "github": "https://github.com/kokoichi206/dotfiles",
     "tier": 2

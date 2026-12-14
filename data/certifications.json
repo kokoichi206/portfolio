@@ -1,9 +1,58 @@
 [
-  { "date": "2024-12", "name": "Google Professional Cloud Architect", "abbr": "GCP PCA" },
-  { "date": "2023-10", "name": "IPA Database Specialist", "abbr": "DB" },
-  { "date": "2023-04", "name": "IPA Network Specialist", "abbr": "NW" },
-  { "date": "2023-01", "name": "Statistics Certification Grade Pre-1", "abbr": "Stats" },
-  { "date": "2022-10", "name": "IPA Applied Information Technology Engineer", "abbr": "AP" },
-  { "date": "2022-03", "name": "AWS Solutions Architect Associate", "abbr": "AWS SAA" },
-  { "date": "2020-10", "name": "TOEIC 870", "abbr": "TOEIC" }
+  {
+    "date": "2024-12",
+    "name": {
+      "en": "Google Professional Cloud Architect",
+      "ja": "Google Professional Cloud Architect"
+    },
+    "abbr": "GCP PCA"
+  },
+  {
+    "date": "2023-10",
+    "name": {
+      "en": "IPA Database Specialist",
+      "ja": "データベーススペシャリスト試験"
+    },
+    "abbr": "DB"
+  },
+  {
+    "date": "2023-04",
+    "name": {
+      "en": "IPA Network Specialist",
+      "ja": "ネットワークスペシャリスト試験"
+    },
+    "abbr": "NW"
+  },
+  {
+    "date": "2023-01",
+    "name": {
+      "en": "Statistics Certification Grade Pre-1",
+      "ja": "統計検定 準 1 級"
+    },
+    "abbr": "Stats"
+  },
+  {
+    "date": "2022-10",
+    "name": {
+      "en": "IPA Applied Information Technology Engineer",
+      "ja": "応用情報技術者試験"
+    },
+    "abbr": "AP"
+  },
+  {
+    "date": "2022-03",
+    "name": {
+      "en": "AWS Solutions Architect Associate",
+      "ja": "AWS 認定ソリューションアーキテクト – アソシエイト"
+    },
+    "abbr": "AWS SAA"
+  },
+  {
+    "date": "2020-10",
+    "name": {
+      "en": "TOEIC 870",
+      "ja": "TOEIC 870 点"
+    },
+    "abbr": "TOEIC"
+  }
 ]

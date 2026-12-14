@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, beforeEach } from "vitest";
+import ui from "../../data/ui.json";
 import { ThemeToggle } from "./ThemeToggle";
 
 describe("ThemeToggle", () => {
@@ -11,12 +12,12 @@ describe("ThemeToggle", () => {
   });
 
   it("renders a button with accessible label", () => {
-    render(<ThemeToggle />);
+    render(<ThemeToggle labels={ui.en.theme} />);
     expect(screen.getByRole("button")).toHaveAccessibleName(/switch to .+ mode/i);
   });
 
   it("toggles theme on click", async () => {
-    render(<ThemeToggle />);
+    render(<ThemeToggle labels={ui.en.theme} />);
     const button = screen.getByRole("button");
 
     await userEvent.click(button);
@@ -26,7 +27,7 @@ describe("ThemeToggle", () => {
   });
 
   it("toggles back to dark on second click", async () => {
-    render(<ThemeToggle />);
+    render(<ThemeToggle labels={ui.en.theme} />);
     const button = screen.getByRole("button");
 
     await userEvent.click(button);

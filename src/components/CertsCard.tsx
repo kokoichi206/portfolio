@@ -3,11 +3,11 @@ import { CertBadge } from "./CertBadge";
 
 interface CertsCardProps {
   certs: Certification[];
-  title?: string;
+  title: string;
   extra?: { label: string; value: string };
 }
 
-export const CertsCard = ({ certs, title = "Certifications", extra }: CertsCardProps) => {
+export const CertsCard = ({ certs, title, extra }: CertsCardProps) => {
   return (
     <div className="rounded-2xl border border-border-dark bg-surface-dark p-6 transition-colors hover:border-sakura-400/30">
       {extra && (
