@@ -1,5 +1,5 @@
-import type { Labels, Skills } from "../types/data";
-import { SkillBadge } from "./SkillBadge";
+import type { Labels, Skills } from "../../types/data";
+import { SkillBadge } from "../SkillBadge/SkillBadge";
 
 interface SkillsCardProps {
   skills: Skills;

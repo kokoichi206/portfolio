@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { homePath, languageNames, locales, type Locale } from "../i18n";
-import type { Labels } from "../types/data";
-import { ThemeToggle } from "./ThemeToggle";
+import { homePath, languageNames, locales, type Locale } from "../../i18n";
+import type { Labels } from "../../types/data";
+import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
 
 interface HeaderProps {
   locale: Locale;

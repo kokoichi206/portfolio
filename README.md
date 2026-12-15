@@ -24,16 +24,18 @@ pnpm dev        # http://localhost:4321
 
 ## Commands
 
-| Command          | Description            |
-| :--------------- | :--------------------- |
-| `pnpm dev`       | 開発サーバー起動       |
-| `pnpm build`     | 本番ビルド (`./dist/`) |
-| `pnpm preview`   | ビルド結果のプレビュー |
-| `pnpm lint`      | oxlint                 |
-| `pnpm fmt`       | oxfmt (自動修正)       |
-| `pnpm fmt:check` | oxfmt (チェックのみ)   |
-| `pnpm check`     | Astro type check       |
-| `pnpm test`      | Vitest                 |
+| Command                | Description                                    |
+| :--------------------- | :--------------------------------------------- |
+| `pnpm dev`             | 開発サーバー起動                               |
+| `pnpm build`           | 本番ビルド (`./dist/`)                         |
+| `pnpm preview`         | ビルド結果のプレビュー                         |
+| `pnpm lint`            | oxlint                                         |
+| `pnpm fmt`             | oxfmt (自動修正)                               |
+| `pnpm fmt:check`       | oxfmt (チェックのみ)                           |
+| `pnpm check`           | Astro type check                               |
+| `pnpm test`            | Vitest                                         |
+| `pnpm storybook`       | Storybook の起動 (http://localhost:6006)       |
+| `pnpm storybook:build` | Storybook の静的ビルド (`./storybook-static/`) |
 
 ## Project Structure
 
@@ -47,12 +49,14 @@ data/                   # コンテンツ JSON
   projects.json         #   OSS / 個人プロジェクト
   writing.json          #   ブログ・執筆統計
 src/
-  components/           # React コンポーネント (islands)
+  components/           # React コンポーネントごとのディレクトリ
   layouts/              # Astro レイアウト
   pages/                # Astro ページ
   styles/               # global.css (Tailwind + テーマ変数)
   types/                # TypeScript 型定義
 ```
+
+コンポーネントの実装、テスト（`*.test.tsx`）、Storybook の表示例（`*.stories.tsx`）は `src/components/<コンポーネント名>/` にまとめます。
 
 ## Updating Content
 

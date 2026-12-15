@@ -1,4 +1,4 @@
-import type { Labels } from "../types/data";
+import type { Labels } from "../../types/data";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 
 /**

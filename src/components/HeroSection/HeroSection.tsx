@@ -1,5 +1,5 @@
-import type { Labels, Profile } from "../types/data";
-import { SocialLinks } from "./SocialLinks";
+import type { Labels, Profile } from "../../types/data";
+import { SocialLinks } from "../SocialLinks/SocialLinks";
 
 interface HeroSectionProps {
   profile: Profile;
