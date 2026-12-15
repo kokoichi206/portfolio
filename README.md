@@ -83,4 +83,5 @@ Vercel で自動デプロイ。`main` ブランチへの push でプロダクシ
 
 ## License
 
-[MIT](./LICENSE)
+- サイトのコードは [MIT](./LICENSE) です。
+- [Inter](https://fontsource.org/fonts/inter) は [SIL Open Font License 1.1](./public/fonts/inter-OFL.txt) です。`@fontsource-variable/inter@5.3.2` の `files/inter-latin-wght-normal.woff2` を変更せずに `src/assets/fonts/` に配置しています。
