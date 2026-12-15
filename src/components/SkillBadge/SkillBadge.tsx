@@ -1,12 +1,10 @@
-export const SkillBadge = ({
-  name,
-  years,
-  variant = "default",
-}: {
+interface SkillBadgeProps {
   name: string;
-  years?: number;
+  experience?: string;
   variant?: "main" | "sub" | "default";
-}) => {
+}
+
+export const SkillBadge = ({ name, experience, variant = "default" }: SkillBadgeProps) => {
   const variantClass =
     variant === "main"
       ? "border-sakura-400/40 bg-sakura-400/10 text-sakura-300"
@@ -19,7 +17,7 @@ export const SkillBadge = ({
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm ${variantClass}`}
     >
       {name}
-      {years !== undefined && <span className="text-xs opacity-60">{years}y</span>}
+      {experience && <span className="text-xs opacity-60">{experience}</span>}
     </span>
   );
 };

@@ -11,18 +11,22 @@ type Story = StoryObj<typeof meta>;
 
 export const Short: Story = {
   args: {
-    cert: { name: "AWS Solutions Architect Associate", abbr: "SAA", date: "2021-06" },
+    cert: { name: "IPA Network Specialist", abbr: "NW", date: "2023-04" },
   },
 };
 
 export const Long: Story = {
   args: {
-    cert: { name: "Google Cloud Professional Cloud Architect", abbr: "GCP PCA", date: "2024-12" },
+    cert: { name: "Google Professional Cloud Architect", abbr: "GCP PCA", date: "2024-12" },
   },
 };
 
-export const AbbrTruncated: Story = {
+export const Japanese: Story = {
   args: {
-    cert: { name: "ネットワークスペシャリスト", abbr: "NW specialist", date: "2023-12" },
+    cert: {
+      name: "AWS 認定ソリューションアーキテクト – アソシエイト",
+      abbr: "AWS SAA",
+      date: "2022-03",
+    },
   },
 };

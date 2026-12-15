@@ -1,3 +1,5 @@
+export type Labels = typeof import("../../data/ui.json").en;
+
 export interface Profile {
   name: string;
   nameJa: string;
@@ -9,8 +11,8 @@ export interface Profile {
   interests: string[];
   personality: {
     mbti: string;
-    strengths: string[];
   };
+  strengths: string[];
   location: string;
   education: string;
   links: {

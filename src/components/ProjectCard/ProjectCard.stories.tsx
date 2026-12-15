@@ -47,7 +47,7 @@ export const LongDescription: Story = {
       description:
         "A browser extension that visually distinguishes between development, staging, and production environments by adding a colored marker to the page.",
       tech: ["TypeScript", "Chrome Extension"],
-      github: "https://github.com/kokoichi206/envmarker",
+      github: "https://github.com/kokoichi206/context-marker-extension",
       tier: 2,
     },
   },

@@ -24,21 +24,24 @@ pnpm dev        # http://localhost:4321
 
 ## Commands
 
-| Command          | Description            |
-| :--------------- | :--------------------- |
-| `pnpm dev`       | 開発サーバー起動       |
-| `pnpm build`     | 本番ビルド (`./dist/`) |
-| `pnpm preview`   | ビルド結果のプレビュー |
-| `pnpm lint`      | oxlint                 |
-| `pnpm fmt`       | oxfmt (自動修正)       |
-| `pnpm fmt:check` | oxfmt (チェックのみ)   |
-| `pnpm check`     | Astro type check       |
-| `pnpm test`      | Vitest                 |
+| Command                | Description                                    |
+| :--------------------- | :--------------------------------------------- |
+| `pnpm dev`             | 開発サーバー起動                               |
+| `pnpm build`           | 本番ビルド (`./dist/`)                         |
+| `pnpm preview`         | ビルド結果のプレビュー                         |
+| `pnpm lint`            | oxlint                                         |
+| `pnpm fmt`             | oxfmt (自動修正)                               |
+| `pnpm fmt:check`       | oxfmt (チェックのみ)                           |
+| `pnpm check`           | Astro type check                               |
+| `pnpm test`            | Vitest                                         |
+| `pnpm storybook`       | Storybook の起動 (http://localhost:6006)       |
+| `pnpm storybook:build` | Storybook の静的ビルド (`./storybook-static/`) |
 
 ## Project Structure
 
 ```
 data/                   # コンテンツ JSON
+  ui.json               #   見出し・ラベル・ページ情報
   profile.json          #   プロフィール・タグライン・リンク
   skills.json           #   スキル・技術スタック
   certifications.json   #   資格一覧
@@ -46,19 +49,24 @@ data/                   # コンテンツ JSON
   projects.json         #   OSS / 個人プロジェクト
   writing.json          #   ブログ・執筆統計
 src/
-  components/           # React コンポーネント (islands)
+  components/           # React コンポーネントごとのディレクトリ
   layouts/              # Astro レイアウト
   pages/                # Astro ページ
   styles/               # global.css (Tailwind + テーマ変数)
   types/                # TypeScript 型定義
 ```
 
+コンポーネントの実装、テスト（`*.test.tsx`）、Storybook の表示例（`*.stories.tsx`）は `src/components/<コンポーネント名>/` にまとめます。
+
 ## Updating Content
 
-コンテンツは全て `data/*.json` で管理しています。JSON を編集して push すれば自動デプロイされます。
+英語版は [`/`](https://kokoichi0206.work/)、日本語版は [`/ja/`](https://kokoichi0206.work/ja/) です。どちらも `src/pages/[...locale].astro` から静的に生成します。
+
+文言を更新するときは `data/*.json` の `en` と `ja` を編集します。プロジェクトの URL や使用技術、執筆数は両言語で共有します。言語を追加するときは `src/i18n.ts` に言語コードと表示名を登録し、各 JSON に訳文を追加します。
 
 | 更新内容         | 編集ファイル               |
 | :--------------- | :------------------------- |
+| 見出し・ラベル   | `data/ui.json`             |
 | プロフィール     | `data/profile.json`        |
 | スキル追加       | `data/skills.json`         |
 | 資格取得         | `data/certifications.json` |

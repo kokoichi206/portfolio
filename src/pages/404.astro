@@ -1,17 +1,29 @@
 ---
-import Layout from "@/layouts/Layout.astro";
+import Layout from "../layouts/Layout.astro";
+import { defaultLocale, homePath, locales } from "../i18n";
+import ui from "../../data/ui.json";
+
+const { message } = ui[defaultLocale].notFound;
 ---
 
-<Layout title="404 | Not Found">
+<Layout locale={defaultLocale} title={`404 | ${message}`} description={message}>
   <main class="mx-auto flex min-h-[70vh] max-w-6xl flex-col items-center justify-center px-4 text-center">
     <p class="text-6xl font-bold text-sakura-400">404</p>
-    <h1 class="mt-4 text-2xl font-bold text-neutral-100">Page not found</h1>
-    <p class="mt-2 text-neutral-500">The page you're looking for doesn't exist.</p>
-    <a
-      href="/"
-      class="mt-8 rounded-lg border border-sakura-400/50 px-6 py-2 text-sm text-sakura-400 transition-colors hover:bg-sakura-400/10"
-    >
-      Back to home
-    </a>
+    <h1 class="mt-4 text-2xl font-bold text-neutral-100">{message}</h1>
+    {locales.filter((lang) => lang !== defaultLocale).map((lang) => (
+      <p lang={lang} class="mt-2 text-neutral-400">{ui[lang].notFound.message}</p>
+    ))}
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      {locales.map((lang) => (
+        <a
+          href={homePath(lang)}
+          lang={lang}
+          hreflang={lang}
+          class="rounded-lg border border-sakura-400/50 px-6 py-2 text-sm text-neutral-200 transition-colors hover:bg-sakura-400/10"
+        >
+          {ui[lang].notFound.home}
+        </a>
+      ))}
+    </div>
   </main>
 </Layout>

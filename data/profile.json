@@ -2,26 +2,10 @@
   "name": "Takahiro Tominaga",
   "nameJa": "冨永 貴弘",
   "title": "Software Engineer",
-  "tagline": "全部やります。",
-  "subtitle": "ソフトウェアエンジニア / バックエンド・フロント・モバイル",
-  "bio": "京都大学大学院 理学研究科 物理学専攻修了。MDM・医療 IoT、マーケティング SaaS の開発を経て、現在はフリーランスのテックリードとして複数の AI SaaS プロダクトを設計・開発しています。",
-  "mottos": [
-    "俺の敵はだいたい俺です",
-    "無駄なことをしないと合理的になれない",
-    "不可能を可能にする"
-  ],
-  "interests": [
-    "よいアーキテクチャの追求",
-    "Go とそのエコシステム",
-    "低レイヤーの理解（OS 自作）",
-    "DB の内部実装（RDB を作る）"
-  ],
   "personality": {
-    "mbti": "ENTJ-A",
-    "strengths": ["独創性", "親密性", "挑戦心", "決断力", "悠然"]
+    "mbti": "ENTJ-A"
   },
   "location": "Tokyo, Japan",
-  "education": "京都大学大学院 理学研究科 物理学専攻 修了",
   "links": {
     "github": "https://github.com/kokoichi206",
     "x": "https://x.com/kokoichi0206",
@@ -29,5 +13,47 @@
     "hatena": "https://koko206.hatenablog.com",
     "email": "tt.300607@gmail.com",
     "source": "https://github.com/kokoichi206/portfolio"
+  },
+  "en": {
+    "tagline": "I build software end to end.",
+    "subtitle": "Software Engineer / Backend, Frontend & Mobile",
+    "bio": "I’m a freelance tech lead building AI-powered SaaS products. After completing my graduate studies in physics at Kyoto University, I worked on mobile device management, medical IoT, and marketing software. I also draw pixel art and use it to design iPhone icons, wallpapers, and other digital products.",
+    "mottos": [
+      "I’m usually my own worst enemy.",
+      "Sometimes you have to waste time to learn how to save it.",
+      "Make the impossible possible."
+    ],
+    "interests": [
+      "Software architecture",
+      "Go and its ecosystem",
+      "Building an OS from scratch",
+      "Building a relational database"
+    ],
+    "education": "Physics, Graduate School of Science, Kyoto University",
+    "strengths": [
+      "Originality",
+      "Close relationships",
+      "Love of a challenge",
+      "Decisiveness",
+      "Composure"
+    ]
+  },
+  "ja": {
+    "tagline": "全部やります。",
+    "subtitle": "ソフトウェアエンジニア / バックエンド・フロント・モバイル",
+    "bio": "京都大学大学院 理学研究科 物理学専攻修了。MDM・医療 IoT、マーケティング SaaS の開発を経て、現在はフリーランスのテックリードとして複数の AI SaaS プロダクトを設計・開発しています。個人では、オリジナルのドット絵を使った iPhone 用のアイコンや壁紙など、デジタルコンテンツの企画・制作も行っています。",
+    "mottos": [
+      "俺の敵はだいたい俺です",
+      "無駄なことをしないと合理的になれない",
+      "不可能を可能にする"
+    ],
+    "interests": [
+      "よいアーキテクチャの追求",
+      "Go とそのエコシステム",
+      "低レイヤーの理解（OS 自作）",
+      "DB の内部実装（RDB を作る）"
+    ],
+    "education": "京都大学大学院 理学研究科 物理学専攻 修了",
+    "strengths": ["独創性", "親密性", "挑戦心", "決断力", "悠然"]
   }
 }

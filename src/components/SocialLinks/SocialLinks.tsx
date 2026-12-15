@@ -1,6 +1,5 @@
-export const SocialLinks = ({
-  links,
-}: {
+interface SocialLinksProps {
+  blogLabel: string;
   links: {
     github: string;
     x: string;
@@ -9,12 +8,14 @@ export const SocialLinks = ({
     email: string;
     source: string;
   };
-}) => {
+}
+
+export const SocialLinks = ({ links, blogLabel }: SocialLinksProps) => {
   const items = [
     { label: "GitHub", href: links.github, icon: "github" },
     { label: "X", href: links.x, icon: "x" },
     { label: "Zenn", href: links.zenn, icon: "zenn" },
-    { label: "Blog", href: links.hatena, icon: "blog" },
+    { label: blogLabel, href: links.hatena, icon: "blog" },
   ];
 
   return (
