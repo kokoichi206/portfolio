@@ -1,32 +1,29 @@
 ---
 import "../styles/global.css";
+import interUrl from "../assets/fonts/inter-latin-wght-normal.woff2";
+import type { Locale } from "../i18n";
 
 interface Props {
+  locale: Locale;
   title: string;
-  description?: string;
+  description: string;
 }
 
-const { title, description = "kokoichi206 - Software Engineer Portfolio" } = Astro.props;
+const { locale, title, description } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="ja" class="dark">
+<html lang={locale} class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonicalURL} />
+    <slot name="alternate" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-
-    <!-- Google Fonts: Inter, IBM Plex Sans JP, JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
 
     <!-- OGP -->
     <meta property="og:title" content={title} />

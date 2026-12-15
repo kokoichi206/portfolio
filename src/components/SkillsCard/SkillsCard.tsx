@@ -1,24 +1,25 @@
-import type { Skills } from "../types/data";
-import { SkillBadge } from "./SkillBadge";
+import type { Labels, Skills } from "../../types/data";
+import { SkillBadge } from "../SkillBadge/SkillBadge";
 
 interface SkillsCardProps {
   skills: Skills;
+  labels: Labels["skills"];
 }
 
-export const SkillsCard = ({ skills }: SkillsCardProps) => {
+export const SkillsCard = ({ skills, labels }: SkillsCardProps) => {
   return (
     <div className="rounded-2xl border border-border-dark bg-surface-dark p-6 transition-colors hover:border-sakura-400/30">
       <div className="space-y-6">
         <div>
           <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-neutral-500">
-            Languages
+            {labels.languages}
           </h3>
           <div className="flex flex-wrap gap-2">
             {skills.languages.map((lang) => (
               <SkillBadge
                 key={lang.name}
                 name={lang.name}
-                years={lang.years}
+                experience={`${lang.years}${labels.years}`}
                 variant={lang.level}
               />
             ))}
@@ -26,7 +27,7 @@ export const SkillsCard = ({ skills }: SkillsCardProps) => {
         </div>
         <div>
           <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-neutral-500">
-            Frameworks
+            {labels.frameworks}
           </h3>
           <div className="flex flex-wrap gap-2">
             {skills.frameworks.map((fw) => (
@@ -36,7 +37,7 @@ export const SkillsCard = ({ skills }: SkillsCardProps) => {
         </div>
         <div>
           <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-neutral-500">
-            Infrastructure
+            {labels.infrastructure}
           </h3>
           <div className="flex flex-wrap gap-2">
             {skills.infrastructure.map((infra) => (
@@ -47,7 +48,7 @@ export const SkillsCard = ({ skills }: SkillsCardProps) => {
         <div className="flex flex-col gap-6 sm:flex-row sm:gap-8">
           <div>
             <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-neutral-500">
-              Database
+              {labels.databases}
             </h3>
             <div className="flex flex-wrap gap-2">
               {skills.databases.map((db) => (
@@ -57,7 +58,7 @@ export const SkillsCard = ({ skills }: SkillsCardProps) => {
           </div>
           <div>
             <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-neutral-500">
-              Other
+              {labels.other}
             </h3>
             <div className="flex flex-wrap gap-2">
               {skills.other.map((o) => (

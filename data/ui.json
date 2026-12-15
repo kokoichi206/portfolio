@@ -1,0 +1,102 @@
+{
+  "en": {
+    "title": "kokoichi206 | Software Engineer",
+    "description": "Explore kokoichi206’s open source projects, engineering experience, and technical writing across backend, frontend, and mobile development.",
+    "sections": {
+      "skills": {
+        "title": "Skills",
+        "subtitle": "Technologies I work with"
+      },
+      "projects": {
+        "title": "Projects",
+        "subtitle": "Open source and personal projects"
+      },
+      "experience": {
+        "title": "Experience",
+        "subtitle": "Career timeline"
+      },
+      "writing": {
+        "title": "Writing",
+        "subtitle": "Technical articles and study notes"
+      }
+    },
+    "theme": {
+      "light": "Switch to light mode",
+      "dark": "Switch to dark mode"
+    },
+    "hero": {
+      "mottos": "Mottos",
+      "interests": "Interests"
+    },
+    "skills": {
+      "languages": "Languages",
+      "years": "y",
+      "frameworks": "Frameworks",
+      "infrastructure": "Infrastructure",
+      "databases": "Databases",
+      "other": "Other",
+      "education": "Education",
+      "certifications": "Certifications"
+    },
+    "writing": {
+      "hatena": "Hatena Blog",
+      "articles": "articles",
+      "categories": "categories"
+    },
+    "source": "Source code",
+    "notFound": {
+      "message": "Page not found",
+      "home": "Back to home"
+    }
+  },
+  "ja": {
+    "title": "kokoichi206 | ソフトウェアエンジニア",
+    "description": "ソフトウェアエンジニア kokoichi206 のポートフォリオ。バックエンド・フロントエンド・モバイルの開発経験、個人開発や OSS のプロジェクト、技術記事を紹介します。",
+    "sections": {
+      "skills": {
+        "title": "スキル",
+        "subtitle": "開発で使ってきた技術"
+      },
+      "projects": {
+        "title": "プロジェクト",
+        "subtitle": "OSS と個人開発"
+      },
+      "experience": {
+        "title": "職務経歴",
+        "subtitle": "これまでの担当業務と使用技術"
+      },
+      "writing": {
+        "title": "執筆",
+        "subtitle": "技術記事と学習記録"
+      }
+    },
+    "theme": {
+      "light": "ライトモードに切り替える",
+      "dark": "ダークモードに切り替える"
+    },
+    "hero": {
+      "mottos": "座右の銘",
+      "interests": "興味のあること"
+    },
+    "skills": {
+      "languages": "プログラミング言語",
+      "years": " 年",
+      "frameworks": "フレームワーク",
+      "infrastructure": "インフラ",
+      "databases": "データベース",
+      "other": "その他",
+      "education": "学歴",
+      "certifications": "資格"
+    },
+    "writing": {
+      "hatena": "はてなブログ",
+      "articles": "記事",
+      "categories": "カテゴリー"
+    },
+    "source": "ソースコード",
+    "notFound": {
+      "message": "ページが見つかりません",
+      "home": "日本語版のトップへ"
+    }
+  }
+}

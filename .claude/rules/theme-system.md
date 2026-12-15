@@ -1,7 +1,7 @@
 ---
-globs:
+paths:
   - src/styles/**
-  - src/components/ThemeToggle*
+  - src/components/ThemeToggle/**
 ---
 
 # テーマシステム
