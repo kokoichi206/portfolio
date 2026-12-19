@@ -4,7 +4,7 @@
 
 Software Engineer のポートフォリオサイト。
 
-**https://kokoichi0206.work**
+**https://www.kokoichi0206.work/**
 
 ## Tech Stack
 
@@ -60,7 +60,7 @@ src/
 
 ## Updating Content
 
-英語版は [`/`](https://kokoichi0206.work/)、日本語版は [`/ja/`](https://kokoichi0206.work/ja/) です。どちらも `src/pages/[...locale].astro` から静的に生成します。
+英語版は [`/`](https://www.kokoichi0206.work/)、日本語版は [`/ja/`](https://www.kokoichi0206.work/ja/) です。どちらも `src/pages/[...locale].astro` から静的に生成します。
 
 文言を更新するときは `data/*.json` の `en` と `ja` を編集します。プロジェクトの URL や使用技術、執筆数は両言語で共有します。言語を追加するときは `src/i18n.ts` に言語コードと表示名を登録し、各 JSON に訳文を追加します。
 
@@ -78,7 +78,7 @@ src/
 
 Vercel で自動デプロイ。`main` ブランチへの push でプロダクション反映。
 
-- Domain: `kokoichi0206.work` (Cloudflare DNS)
+- 公開ドメインは `www.kokoichi0206.work` です。DNS は Cloudflare で管理し、`kokoichi0206.work` からの転送は Vercel の Domains で設定します。
 - Preview: PR ごとにプレビューデプロイ
 
 ## License
