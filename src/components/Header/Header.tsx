@@ -5,11 +5,12 @@ import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
 
 interface HeaderProps {
   locale: Locale;
+  pagePath?: string;
   sections: Labels["sections"];
   theme: Labels["theme"];
 }
 
-export const Header = ({ locale, sections, theme }: HeaderProps) => {
+export const Header = ({ locale, sections, theme, pagePath = "" }: HeaderProps) => {
   const [hash, setHash] = useState("");
 
   useEffect(() => {
@@ -24,7 +25,7 @@ export const Header = ({ locale, sections, theme }: HeaderProps) => {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <a
           href={homePath(locale)}
-          className="text-sm font-bold text-sakura-400 hover:text-sakura-300 transition-colors"
+          className="text-sm font-bold text-sakura-400 hover:text-sakura-300 [html.light_&]:text-sakura-700 transition-colors"
         >
           @kokoichi206
         </a>
@@ -32,7 +33,7 @@ export const Header = ({ locale, sections, theme }: HeaderProps) => {
           {Object.entries(sections).map(([id, section]) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={`${pagePath ? homePath(locale) : ""}#${id}`}
               className="text-sm text-neutral-400 transition-colors hover:text-neutral-100"
             >
               {section.title}
@@ -56,7 +57,7 @@ export const Header = ({ locale, sections, theme }: HeaderProps) => {
               ) : (
                 <a
                   key={lang}
-                  href={homePath(lang) + hash}
+                  href={homePath(lang) + pagePath + hash}
                   lang={lang}
                   hrefLang={lang}
                   aria-label={`${code} ${languageNames[lang]}`}
