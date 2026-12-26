@@ -1,0 +1,37 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { defaultLocale, homePath, locales, languageNames } from "../../i18n";
+import privacy from "../../../data/privacy.json";
+import profile from "../../../data/profile.json";
+import ui from "../../../data/ui.json";
+
+export const getStaticPaths = () =>
+  locales.map((locale) => ({
+    params: { locale: locale === defaultLocale ? undefined : locale },
+    props: { locale },
+  }));
+
+const { locale } = Astro.props;
+const copy = privacy[locale];
+---
+<Layout locale={locale} title={copy.title} description={copy.intro}>
+  <main class="mx-auto max-w-2xl space-y-6 px-5 py-12 leading-8">
+    <nav class="flex flex-wrap gap-4 underline">
+      <a class="mr-auto" href={homePath(locale)}>← kokoichi206</a>
+      {locales.filter((lang) => lang !== locale).map((lang) => (
+        <a href={homePath(lang) + "privacy/"} lang={lang}>{languageNames[lang]}</a>
+      ))}
+    </nav>
+    <h1 class="text-2xl font-bold">{copy.title}</h1>
+    <p>{copy.intro}</p>
+    <p>{copy.storage}</p>
+    <p>{copy.analytics} <a class="underline" href="https://games.kokoichi206.com/">K206 GAMES</a></p>
+    <p>{copy.ads}</p>
+    <ul class="space-y-2 underline">
+      <li><a href="https://policies.google.com/technologies/partner-sites">{copy.policy}</a></li>
+      <li><a href="https://myadcenter.google.com/">{copy.settings}</a></li>
+      <li><a href="https://optout.aboutads.info/">{copy.choices}</a></li>
+      <li><a href={profile.links.x}>{ui[locale].contact}</a></li>
+    </ul>
+  </main>
+</Layout>

@@ -47,7 +47,11 @@
     "notFound": {
       "message": "Page not found",
       "home": "Back to home"
-    }
+    },
+    "games": "All games",
+    "play": "Play",
+    "contact": "Contact on X",
+    "privacy": "Privacy policy"
   },
   "ja": {
     "title": "kokoichi206 | ソフトウェアエンジニア",
@@ -97,6 +101,10 @@
     "notFound": {
       "message": "ページが見つかりません",
       "home": "日本語版のトップへ"
-    }
+    },
+    "games": "ゲーム一覧",
+    "play": "遊ぶ",
+    "contact": "お問い合わせ（X）",
+    "privacy": "プライバシーポリシー"
   }
 }

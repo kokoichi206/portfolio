@@ -1,0 +1,44 @@
+[
+  {
+    "cover": "cake",
+    "path": "/cake/",
+    "ja": {
+      "title": "ケーキだけは無事に届けて",
+      "play": "海辺の坂をスクーターで下り、制限時間内にケーキを届けます。矢印で車線を変え、速度表示を長押しすると減速します。段差を見つけたら、手前で進路を決めてみてください。",
+      "design": "段差を避けても、急ハンドルや急ブレーキでいちごが落ちます。そこで配達後には、かかった時間とケーキのきれいさを別々に表示します。無傷で届いたときだけベストタイムを記録するので、同じ坂で少しずつブレーキを遅らせて走り方を比べられます。"
+    },
+    "en": {
+      "title": "Deliver the Cake",
+      "play": "Ride a scooter down a coastal road before time runs out. Tap the arrows to switch lanes and hold the speed display to brake. Pick a lane before you reach a bump.",
+      "design": "Even on smooth pavement, a sudden turn or hard stop can send strawberries flying. I show time and cake condition separately and only save a personal best for a spotless delivery. On the next run, try braking a little later."
+    }
+  },
+  {
+    "cover": "witness",
+    "path": "/witness/",
+    "ja": {
+      "title": "その赤い傘は映っていた？",
+      "play": "駅前の 7 秒間を見て、目撃者の証言を読んでから質問に答えます。荷物、歩いた方向、登場順の全 3 問。「その色の傘の人はいなかった」も選べます。",
+      "design": "「赤い傘の人、いましたよね？」と聞かれると、つい荷物を思い出そうとします。そこで、画面にいなかった人についても質問するようにしました。回答後には通行人の静止画を順に並べ、証言と自分の記憶を見比べられるようにしています。"
+    },
+    "en": {
+      "title": "Did You See the Red Umbrella?",
+      "play": "Watch seven seconds outside a station, read a witness statement, then answer a question. The three rounds ask about bags, direction and order of appearance. You can also say the person never appeared.",
+      "design": "When someone asks what the person with the red umbrella was carrying, it is easy to assume they were there. I sometimes ask about a missing person. After each answer, stills of the pedestrians appear in order so you can check your memory against the scene."
+    }
+  },
+  {
+    "cover": "grab",
+    "path": "/mugi/grab",
+    "ja": {
+      "title": "金の魚をつかめ",
+      "play": "左右に動くクレーンをタップで降ろし、金の魚を持ち上げます。止めた直後も少し横に流れるので、魚の手前で押すのがコツ。ムギが片目を開けたら、降ろすタイミングにも注意してください。",
+      "design": "魚が上に飛んだだけで成功になると、爪でつかんだ手応えがありません。そこで巻き上げが終わった瞬間に爪が魚を支えているかを判定します。物理演算は 1 秒を 120 ステップに分け、胴体、尾、輪の当たり方を個別に計算しています。"
+    },
+    "en": {
+      "title": "Catch the Golden Fish",
+      "play": "Tap to lower the moving claw. It drifts a little, so tap just before it reaches the fish. Watch for Mugi opening one eye before you commit.",
+      "design": "A fish flung into the air can reach the same height as a caught one. I check whether the claw still supports the fish when the lift ends. The simulation runs at 120 steps per second, with separate collision shapes for the body, tail and ring."
+    }
+  }
+]

@@ -12,6 +12,7 @@ import { SectionHeading } from "../components/SectionHeading/SectionHeading";
 import type { Profile, Skills, Certification, Experience, Project, WritingStats } from "../types/data";
 
 import { defaultLocale, homePath, locales } from "../i18n";
+import games from "../../data/games.json";
 import ui from "../../data/ui.json";
 import profileData from "../../data/profile.json";
 import skillsData from "../../data/skills.json";
@@ -46,6 +47,7 @@ const writing: WritingStats = writingData;
 
 <Layout locale={locale} title={labels.title} description={labels.description}>
   <Fragment slot="alternate">
+    <meta name="google-adsense-account" content="ca-pub-4474389526233514" />
     {locales.map((lang) => (
       <link rel="alternate" hreflang={lang} href={new URL(homePath(lang), Astro.site)} />
     ))}
@@ -73,6 +75,24 @@ const writing: WritingStats = writingData;
     <!-- Projects -->
     <section id="projects" class="scroll-mt-16 py-8">
       <SectionHeading {...labels.sections.projects} />
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h3 class="text-xl font-semibold">K206 GAMES</h3>
+        <a class="underline underline-offset-4" href="https://games.kokoichi206.com/">{labels.games} →</a>
+      </div>
+      <div class="mb-8 grid gap-5 md:grid-cols-3">
+        {games.map((game) => (
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-border-dark bg-surface-dark">
+            <img src={`https://games.kokoichi206.com/covers/${game.cover}.webp`} width="1152" height="780" loading="lazy" alt="" />
+            <div class="flex grow flex-col gap-4 p-5">
+              <h4 class="text-lg font-semibold">{game[locale].title}</h4>
+              <p class="text-sm leading-6">{game[locale].play}</p>
+              <p class="mb-2 text-sm leading-6 text-neutral-300">{game[locale].design}</p>
+              <a class="mt-auto self-start rounded-full bg-sakura-300 px-5 py-2 font-medium text-black hover:bg-sakura-200"
+                 href={`https://games.kokoichi206.com${game.path}`} aria-label={`${labels.play} · ${game[locale].title}`}>{labels.play} →</a>
+            </div>
+          </article>
+        ))}
+      </div>
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard project={project} />
@@ -116,6 +136,8 @@ const writing: WritingStats = writingData;
             </svg>
           </a>
         </div>
+        <a href={profile.links.x} class="text-sm underline">{labels.contact}</a>
+        <a href={homePath(locale) + "privacy/"} class="text-sm underline">{labels.privacy}</a>
         <p class="text-sm text-neutral-500">
           &copy; {new Date().getFullYear()} kokoichi206
         </p>
