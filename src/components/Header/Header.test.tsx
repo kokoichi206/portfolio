@@ -35,4 +35,15 @@ describe("Header", () => {
     expect(english).toHaveAttribute("href", "/#experience");
     expect(screen.getByRole("button")).toHaveAccessibleName(/モードに切り替える/);
   });
+
+  it("keeps the privacy page across languages and links sections back to the portfolio", () => {
+    render(
+      <Header locale="ja" sections={ui.ja.sections} theme={ui.ja.theme} pagePath="privacy/" />,
+    );
+    expect(screen.getByRole("link", { name: "EN English" })).toHaveAttribute("href", "/privacy/");
+    expect(screen.getByRole("link", { name: "プロジェクト" })).toHaveAttribute(
+      "href",
+      "/ja/#projects",
+    );
+  });
 });
