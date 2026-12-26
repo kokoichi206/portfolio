@@ -1,0 +1,22 @@
+{
+  "ja": {
+    "title": "プライバシーポリシー",
+    "intro": "kokoichi206 が運営するポートフォリオと K206 GAMES に適用します。",
+    "storage": "ポートフォリオは表示テーマを、ゲームは自己ベストや計測の選択をブラウザに保存します。ブラウザのサイトデータを消去すると、保存した記録や設定も消えます。",
+    "analytics": "K206 GAMES では、計測を許可した場合に Google Analytics の Cookie を使い、閲覧ページ、参照元、プレイ開始や結果を分析してゲームの改善に使います。ゲーム一覧の「計測設定」からいつでも許可を取り消せます。",
+    "ads": "Google AdSense による広告を掲載する場合、Google などの第三者配信事業者は Cookie を使い、このサイトや他のサイトへの過去のアクセスに基づいて広告を配信することがあります。Google とそのパートナーによる広告のパーソナライズは下記の広告設定で無効にできます。",
+    "settings": "Google の広告設定",
+    "policy": "Google によるデータの利用",
+    "choices": "他の広告事業者の設定"
+  },
+  "en": {
+    "title": "Privacy policy",
+    "intro": "This policy covers the portfolio and K206 GAMES operated by kokoichi206.",
+    "storage": "The portfolio stores your theme in your browser. Games store personal bests and your analytics preference there. Clearing site data removes saved records and settings.",
+    "analytics": "With your permission, K206 GAMES uses Google Analytics cookies to understand page views, referrals, game starts and results to improve the games. Withdraw permission at any time under 計測設定 on the games index.",
+    "ads": "Where Google AdSense ads are shown, third-party vendors including Google may use cookies to serve ads based on earlier visits to this and other sites. You can disable personalized ads from Google and its partners in the ad settings below.",
+    "settings": "Google ad settings",
+    "policy": "How Google uses data",
+    "choices": "Other vendors’ ad settings"
+  }
+}

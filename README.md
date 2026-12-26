@@ -4,7 +4,7 @@
 
 Software Engineer のポートフォリオサイト。
 
-**https://www.kokoichi0206.work/**
+**https://kokoichi206.com/**
 
 ## Tech Stack
 
@@ -60,7 +60,7 @@ src/
 
 ## Updating Content
 
-英語版は [`/`](https://www.kokoichi0206.work/)、日本語版は [`/ja/`](https://www.kokoichi0206.work/ja/) です。どちらも `src/pages/[...locale].astro` から静的に生成します。
+英語版は [`/`](https://kokoichi206.com/)、日本語版は [`/ja/`](https://kokoichi206.com/ja/) です。どちらも `src/pages/[...locale].astro` から静的に生成します。
 
 文言を更新するときは `data/*.json` の `en` と `ja` を編集します。プロジェクトの URL や使用技術、執筆数は両言語で共有します。言語を追加するときは `src/i18n.ts` に言語コードと表示名を登録し、各 JSON に訳文を追加します。
 
@@ -72,13 +72,15 @@ src/
 | 資格取得         | `data/certifications.json` |
 | 転職・案件追加   | `data/experience.json`     |
 | プロジェクト追加 | `data/projects.json`       |
+| ゲーム紹介       | `data/games.json`          |
+| プライバシー     | `data/privacy.json`        |
 | ブログ統計更新   | `data/writing.json`        |
 
 ## Deploy
 
 Vercel で自動デプロイ。`main` ブランチへの push でプロダクション反映。
 
-- 公開ドメインは `www.kokoichi0206.work` です。DNS は Cloudflare で管理し、`kokoichi0206.work` からの転送は Vercel の Domains で設定します。
+- 公開ドメインは `kokoichi206.com` です。DNS は Cloudflare で管理し、`kokoichi0206.work` と `www.kokoichi0206.work` からの転送は Vercel の Domains で設定します。
 - Preview: PR ごとにプレビューデプロイ
 
 ## License
