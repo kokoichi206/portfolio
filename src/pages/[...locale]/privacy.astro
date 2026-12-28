@@ -19,10 +19,19 @@ const sections = [
   { title: copy.storageTitle, paragraphs: [copy.storage], links: [] },
   {
     title: copy.analyticsTitle,
-    paragraphs: [copy.analytics, copy.withdraw],
+    paragraphs: [copy.analytics, copy.errors, copy.withdraw],
     links: [
       [copy.games, "https://games.kokoichi206.com/"],
       [copy.policy, "https://policies.google.com/technologies/partner-sites"],
+      [copy.sentry, "https://sentry.io/privacy/"],
+    ],
+  },
+  {
+    title: copy.feedbackTitle,
+    paragraphs: [copy.feedback, copy.spam],
+    links: [
+      [copy.feedbackLink, "https://games.kokoichi206.com/feedback"],
+      [copy.turnstile, "https://www.cloudflare.com/privacypolicy/"],
     ],
   },
   {
