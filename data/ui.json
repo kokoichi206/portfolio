@@ -48,6 +48,11 @@
       "message": "Page not found",
       "home": "Back to home"
     },
+    "shop": {
+      "title": "Hitori Sozaiten",
+      "description": "I draw phone wallpapers in code. In Window Seat, a black cat watches a train go by on your lock screen. Unlock your phone and the cat is asleep.",
+      "link": "Try all four seasons in the shop (Japanese)"
+    },
     "games": "All games",
     "play": "Play",
     "contact": "Contact on X",
@@ -101,6 +106,11 @@
     "notFound": {
       "message": "ページが見つかりません",
       "home": "日本語版のトップへ"
+    },
+    "shop": {
+      "title": "ひとり素材店",
+      "description": "コードで絵を描いてスマホの壁紙を作っています。「窓辺の黒猫と四季」では、ロック画面で電車を見送っていた猫が、ホーム画面ではもう眠っています。",
+      "link": "お店で四季の壁紙を見比べる"
     },
     "games": "ゲーム一覧",
     "play": "遊ぶ",
