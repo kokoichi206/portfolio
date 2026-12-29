@@ -4,7 +4,7 @@ import { Header } from "../components/Header/Header";
 import { HeroSection } from "../components/HeroSection/HeroSection";
 import { SkillsCard } from "../components/SkillsCard/SkillsCard";
 import { CertsCard } from "../components/CertsCard/CertsCard";
-import { ProjectCard } from "../components/ProjectCard/ProjectCard";
+import { ProjectCard, ProjectArrow } from "../components/ProjectCard/ProjectCard";
 import { ExperienceCard } from "../components/ExperienceCard/ExperienceCard";
 import { WritingSection } from "../components/WritingSection/WritingSection";
 import { SectionHeading } from "../components/SectionHeading/SectionHeading";
@@ -78,13 +78,14 @@ const writing: WritingStats = writingData;
       <a
         id="shop"
         href="https://shop.kokoichi206.com/?utm_source=portfolio&utm_medium=referral&utm_campaign=projects"
-        class="group mb-10 grid scroll-mt-20 items-center overflow-hidden rounded-2xl border border-border-dark bg-surface-dark transition-colors hover:border-sakura-400 md:grid-cols-2"
+        hreflang="ja"
+        aria-label={labels.shop.title}
+        class="project-link mb-10 grid scroll-mt-20 items-center md:grid-cols-2"
       >
         <img src="https://shop.kokoichi206.com/assets/window-seat.jpg" width="1200" height="630" loading="lazy" class="h-full w-full object-cover" alt="" />
         <div class="p-5 sm:p-7">
-          <h3 class="text-xl font-semibold">{labels.shop.title}</h3>
-          <p class="mt-3 text-sm leading-6 text-neutral-300">{labels.shop.description}</p>
-          <span class="mt-4 inline-block text-sm font-medium underline underline-offset-4">{labels.shop.link}&nbsp;→</span>
+          <h3 class="text-xl font-semibold">{labels.shop.title}<ProjectArrow /></h3>
+          <p class="mt-3 text-balance text-sm leading-6 text-neutral-300">{labels.shop.description}</p>
         </div>
       </a>
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -93,16 +94,18 @@ const writing: WritingStats = writingData;
       </div>
       <div class="mb-8 grid gap-5 md:grid-cols-3">
         {games.map((game) => (
-          <article class="flex flex-col overflow-hidden rounded-2xl border border-border-dark bg-surface-dark">
+          <a
+            class="project-link"
+            href={`https://games.kokoichi206.com${game.path}`}
+            aria-label={game[locale].title}
+          >
             <img src={`https://games.kokoichi206.com/covers/${game.cover}.webp`} width="1152" height="780" loading="lazy" alt="" />
-            <div class="flex grow flex-col gap-4 p-5">
-              <h4 class="text-lg font-semibold">{game[locale].title}</h4>
+            <div class="space-y-4 p-5">
+              <h4 class="text-lg font-semibold">{game[locale].title}<ProjectArrow /></h4>
               <p class="text-sm leading-6">{game[locale].play}</p>
-              <p class="mb-2 text-sm leading-6 text-neutral-300">{game[locale].design}</p>
-              <a class="mt-auto self-start rounded-full bg-sakura-300 px-5 py-2 font-medium text-black hover:bg-sakura-200"
-                 href={`https://games.kokoichi206.com${game.path}`} aria-label={`${labels.play} · ${game[locale].title}`}>{labels.play} →</a>
+              <p class="text-sm leading-6 text-neutral-300">{game[locale].design}</p>
             </div>
-          </article>
+          </a>
         ))}
       </div>
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
