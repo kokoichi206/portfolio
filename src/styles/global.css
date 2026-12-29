@@ -85,3 +85,61 @@ html.light {
   --color-neutral-800: #e5e5e5;
   --color-neutral-900: #f5f5f5;
 }
+
+@layer components {
+  .project-link {
+    @apply overflow-hidden rounded-2xl border border-border-dark bg-surface-dark;
+    --accent: var(--color-sakura-400);
+    transition:
+      border-color 160ms,
+      translate 160ms,
+      scale 100ms;
+  }
+
+  html.light .project-link {
+    --accent: var(--color-sakura-700);
+  }
+
+  .project-link :is(h3, h4) {
+    @apply flex items-center justify-between gap-3 text-neutral-100;
+  }
+
+  .project-link svg {
+    color: var(--color-neutral-500);
+  }
+
+  .project-link :is(h3, h4, svg) {
+    transition:
+      color 160ms,
+      translate 160ms;
+  }
+
+  .project-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+  }
+
+  .project-link:is(:hover, :focus-visible, :active) {
+    border-color: var(--accent);
+  }
+
+  .project-link:is(:hover, :focus-visible, :active) :is(h3, h4, svg) {
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      .project-link:hover {
+        translate: 0 -4px;
+      }
+
+      .project-link:hover svg {
+        translate: 3px -3px;
+      }
+    }
+
+    .project-link:active {
+      scale: 0.99;
+    }
+  }
+}
