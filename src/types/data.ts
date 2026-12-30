@@ -73,3 +73,14 @@ export interface WritingStats {
     zenn: string;
   };
 }
+
+export interface BusinessConsolePage {
+  path: string;
+  title: string;
+  intro: string;
+  sections: {
+    heading: string;
+    paragraphs: string[];
+    links?: { label: string; href: string }[];
+  }[];
+}

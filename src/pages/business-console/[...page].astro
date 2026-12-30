@@ -1,0 +1,49 @@
+---
+import pages from "../../../data/business-console.json";
+import Layout from "../../layouts/Layout.astro";
+import type { BusinessConsolePage } from "../../types/data";
+
+export const getStaticPaths = () =>
+  pages.map((page) => ({
+    params: { page: page.path || undefined },
+    props: { page },
+  }));
+
+interface Props {
+  page: BusinessConsolePage;
+}
+
+const { page } = Astro.props;
+const title = page.path ? `${page.title} | Business Console` : page.title;
+---
+
+<Layout locale="ja" title={title} description={page.intro}>
+  <main class="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
+    <nav class="mb-10 flex flex-wrap gap-x-6 text-sm font-medium text-sakura-300 [html.light_&]:text-sakura-700">
+      {pages.map(({ path, title }) => (
+        <a
+          href={path ? `/business-console/${path}/` : "/business-console/"}
+          aria-current={path === page.path ? "page" : undefined}
+          class="inline-flex min-h-11 items-center underline-offset-4 hover:underline aria-[current=page]:underline"
+        >{title}</a>
+      ))}
+    </nav>
+    <h1 class="text-[clamp(1.5rem,6vw,2.5rem)] font-bold tracking-tight text-neutral-100">{page.title}</h1>
+    <p class="mt-4 mb-9 leading-8 text-neutral-300">{page.intro}</p>
+    {page.sections.map(({ heading, paragraphs, links }) => (
+      <section class="border-t border-border-dark py-7 sm:py-9">
+        <h2 class="mb-3 text-lg font-bold text-neutral-100 sm:text-xl">{heading}</h2>
+        <div class="space-y-3 leading-8 text-neutral-300">
+          {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        {links && (
+          <ul class="mt-3 text-sm font-medium text-sakura-300 [html.light_&]:text-sakura-700">
+            {links.map(({ label, href }) => (
+              <li><a class="inline-flex min-h-11 items-center underline underline-offset-4" href={href}>{label}</a></li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+  </main>
+</Layout>

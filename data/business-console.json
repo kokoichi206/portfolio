@@ -1,0 +1,92 @@
+[
+  {
+    "path": "",
+    "title": "Business Console",
+    "intro": "運営者本人が、自分の YouTube チャンネルとウェブサイトの実績をまとめて確認するためのダッシュボードです。管理画面は本人だけが利用できます。",
+    "sections": [
+      {
+        "heading": "チャンネルの視聴状況",
+        "paragraphs": [
+          "YouTube Data API で接続するチャンネルを選び、YouTube Analytics API で日ごとの再生回数、視聴時間、チャンネル登録数と解除数を確認します。"
+        ]
+      },
+      {
+        "heading": "サイトごとの広告実績",
+        "paragraphs": [
+          "Google AdSense Management API を使い、選択したアカウントのページビュー、クリック数、推定収益をホスト名ごとに確認します。"
+        ]
+      },
+      {
+        "heading": "Google アカウントとの連携",
+        "paragraphs": [
+          "サービスごとに読み取り専用の権限を求めます。接続後は過去 28 日間の集計を定期的に更新します。動画の投稿、広告設定の変更、支払い操作は行いません。"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "privacy",
+    "title": "プライバシーポリシー",
+    "intro": "Business Console は、運営者本人が管理するチャンネルとサイトの実績を本人に表示する目的で Google のデータを利用します。",
+    "sections": [
+      {
+        "heading": "取得する情報",
+        "paragraphs": [
+          "Google の認可画面で許可された範囲で接続候補を照会し、選択した接続先の識別子、表示名、集計のタイムゾーンを取得します。",
+          "YouTube API サービスからは再生回数、視聴時間、チャンネル登録数と解除数を取得します。Google AdSense からはホスト名、ページビュー、クリック数、推定収益と通貨を取得します。"
+        ]
+      },
+      {
+        "heading": "保存と利用",
+        "paragraphs": [
+          "認可リクエストの照合と接続先の選択には、有効期間が 10 分の暗号化した Cookie を使います。定期取得には Cloudflare Workers を使い、暗号化した更新用トークンと接続先の情報、集計結果を Cloudflare D1 に保存します。",
+          "更新のたびに前回の集計を直近 28 日分で置き換えます。取得に失敗したときは、最後に取得できた集計と取得日時を表示します。データは販売せず、広告配信や他の利用者への提供には使いません。",
+          "Google API から取得した情報の利用と転送は、用途制限を含む Google API サービスのユーザーデータに関するポリシーに従います。"
+        ],
+        "links": [
+          { "label": "Google プライバシーポリシー", "href": "https://policies.google.com/privacy" },
+          {
+            "label": "Google API サービスのユーザーデータに関するポリシー",
+            "href": "https://developers.google.com/terms/api-services-user-data-policy"
+          }
+        ]
+      },
+      {
+        "heading": "接続の解除とデータの削除",
+        "paragraphs": [
+          "管理画面の「連携」で対象の「接続の管理」を開き、「接続を解除」を選ぶと、アプリに保存した接続情報、更新用トークン、集計を削除します。Google 側の元データは残ります。Google 側のアクセス許可は、Google アカウントの接続管理から取り消せます。",
+          "お問い合わせは Google の同意画面に表示されるサポートメール宛てにお願いします。"
+        ],
+        "links": [
+          {
+            "label": "Google アカウントの接続管理",
+            "href": "https://myaccount.google.com/connections"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "terms",
+    "title": "利用条件",
+    "intro": "Business Console は運営者本人のための個人用アプリです。一般向けの利用登録は受け付けていません。",
+    "sections": [
+      {
+        "heading": "利用できる範囲",
+        "paragraphs": [
+          "運営者本人が管理権限を持つチャンネルと広告アカウントだけを接続し、実績の確認に利用します。表示される推定収益は確定した支払額とは異なる場合があります。"
+        ]
+      },
+      {
+        "heading": "外部サービスの利用",
+        "paragraphs": [
+          "Business Console は YouTube API サービスを利用しています。利用者は YouTube の利用規約に同意し、その規約に従って利用するものとします。Google による情報の取り扱いには Google のプライバシーポリシーが適用されます。"
+        ],
+        "links": [
+          { "label": "YouTube の利用規約", "href": "https://www.youtube.com/t/terms" },
+          { "label": "Google プライバシーポリシー", "href": "https://policies.google.com/privacy" }
+        ]
+      }
+    ]
+  }
+]
