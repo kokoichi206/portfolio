@@ -48,6 +48,9 @@ data/                   # コンテンツ JSON
   experience.json       #   職務経歴
   projects.json         #   OSS / 個人プロジェクト
   writing.json          #   ブログ・執筆統計
+  games.json            #   ゲーム紹介
+  privacy.json          #   プライバシーポリシー
+  business-console.json #   Business Console の公開ページ
 src/
   components/           # React コンポーネントごとのディレクトリ
   layouts/              # Astro レイアウト
@@ -75,6 +78,16 @@ src/
 | ゲーム紹介       | `data/games.json`          |
 | プライバシー     | `data/privacy.json`        |
 | ブログ統計更新   | `data/writing.json`        |
+
+## Claude Code と Codex
+
+共通の開発方針は [AGENTS.md](AGENTS.md) に書き、Claude Code では `CLAUDE.md` から読み込みます。ファイル別のルールは [.agents/rules](.agents/rules)、スキルは [.agents/skills](.agents/skills) で編集します。`.claude/rules` と `.claude/skills` は相対シンボリックリンクのため、リンクを保持してチェックアウトしてください。
+
+- 掲載内容の更新には Codex で `$update-data`、Claude Code で `/update-data` を使い、続けて変更内容を指定します。
+- ルールを追加するときは Claude Code 用の `paths` と、Codex が参照する `AGENTS.md` の対象パスを揃えます。
+- 編集後の処理は [post-edit.mjs](.agents/hooks/post-edit.mjs) で共有します。Claude Code の `Edit`・`Write` と Codex の `apply_patch` が対象です。編集したリポジトリ内の `.ts`・`.tsx` を `oxfmt` で整形し、`oxlint` で検査します。シェルからの直接書き込みは対象外です。
+
+初回は `pnpm install` の後でプロジェクトの信頼設定を確認してください。Codex CLI は `/hooks` で [.codex/hooks.json](.codex/hooks.json) のコマンドと実行先を確認し、信頼したフックだけを実行します。Claude Code の登録先は [.claude/settings.json](.claude/settings.json) です。
 
 ## Deploy
 
