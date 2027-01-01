@@ -90,10 +90,10 @@ export const ThemeToggle = ({ labels }: ThemeToggleProps) => {
       applyTheme(next);
     });
 
-    transition.ready.then(() => {
+    transition.ready.then(async () => {
       const goingLight = next === "light";
       // Expand new snapshot (dark→light) or shrink old snapshot (light→dark)
-      document.documentElement.animate(
+      const circle = document.documentElement.animate(
         {
           clipPath: goingLight
             ? [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
@@ -106,6 +106,11 @@ export const ThemeToggle = ({ labels }: ThemeToggleProps) => {
           pseudoElement: goingLight ? "::view-transition-new(root)" : "::view-transition-old(root)",
         },
       );
+
+      // Keep the final frame until the snapshots disappear, then release the
+      // clip so the next transition doesn't inherit a zero-radius circle.
+      await transition.finished;
+      circle.cancel();
     });
 
     transition.finished.then(() => {
