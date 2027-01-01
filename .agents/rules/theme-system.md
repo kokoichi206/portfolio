@@ -8,9 +8,9 @@ paths:
 
 ## 仕組み
 
-1. **デフォルト**: `<html class="dark">` でダークモード
+1. **初期表示**: `<html class="dark">` から始め、保存済みのテーマを優先する。未保存なら OS の配色設定に従う。
 2. **切替**: `ThemeToggle` が `html` の class を `dark` ↔ `light` に切替
-3. **永続化**: `localStorage("theme")` で保持
+3. **永続化**: `localStorage` の `theme` キーで保持
 4. **ちらつき防止**: `Layout.astro` の `<head>` 内 inline script で初期テーマを即座に適用
 
 ## CSS 変数による色の切替
@@ -42,6 +42,7 @@ html.light {
 - クリック位置から `clip-path: circle()` で円形に展開/収縮
 - Dark→Light: `::view-transition-new(root)` が広がる
 - Light→Dark: `::view-transition-old(root)` が縮む
+- 次の切り替えに半径 0 のクリップを残さないように、`transition.finished` の後で円のアニメーションを解除する。
 - CSS は `useEffect` で `<style>` タグとして注入
 - View Transitions API 非対応ブラウザは即時切替にフォールバック
 
