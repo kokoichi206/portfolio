@@ -2,8 +2,8 @@
   "ja": {
     "title": "プライバシーポリシー",
     "intro": "kokoichi206 が運営するポートフォリオと K206 GAMES に適用します。",
-    "storage": "ポートフォリオは表示テーマを、ゲームは自己ベストや計測の選択をブラウザに保存します。ブラウザのサイトデータを消去すると、保存した記録や設定も消えます。",
-    "analytics": "K206 GAMES では、計測を許可した場合に Google Analytics の Cookie を使用します。ゲームの改善のため、閲覧ページや参照元、プレイの開始や結果を分析します。",
+    "storage": "ポートフォリオは表示テーマを、ゲームは自己ベスト、最近遊んだ作品、計測の選択などをブラウザに保存します。ブラウザのサイトデータを消去すると、保存した記録や設定も消えます。",
+    "analytics": "K206 GAMES では、ゲームの改善のため Google Analytics を使います。計測が有効なときは、ブラウザを区別する Cookie の識別子、閲覧したページ、参照元、端末やブラウザの情報、プレイの開始や結果などを Google に送ります。ゲームの計測では広告のパーソナライズを無効にしています。",
     "ads": "Google AdSense による広告を掲載する場合、Google などの第三者配信事業者は Cookie を使い、このサイトや他のサイトへの過去のアクセスに基づいて広告を配信することがあります。Google とそのパートナーによる広告のパーソナライズは下記の広告設定で無効にできます。",
     "settings": "Google の広告設定",
     "policy": "Google によるデータの利用",
@@ -14,13 +14,22 @@
     "games": "ゲーム一覧を開く",
     "contactTitle": "お問い合わせ",
     "contact": "個人情報の取り扱いに関するご質問は X でお寄せください。",
-    "withdraw": "ゲーム一覧の「計測設定」から、いつでも許可を取り消せます。"
+    "withdraw": "ゲーム一覧の「計測設定」で、いつでも計測を停止できます。停止するとゲームの分析用 Cookie を削除し、以後の計測とエラー送信を止めます。送信済みのデータはこの操作では削除されません。",
+    "errors": "エラー送信を含む計測を明示的に許可した場合に限り、ゲームや一覧の不具合を調べるため、作品 ID、エラーの種類、スタックトレース（ファイル名、関数名、行番号など）、読み込めなかったファイルのパスを Sentry に送信します。例外の本文や共有リンクのパラメーターは除外します。画面の録画は行いません。お問い合わせフォームには Sentry を導入していません。",
+    "feedbackTitle": "ゲームの感想・要望・不具合報告",
+    "feedback": "フォームに入力された内容と任意の返信先を、ゲームの改善やお問い合わせへの対応に使います。不具合報告で「端末・ブラウザ情報を添える」を選ぶと、ブラウザの User-Agent も送信されます。投稿は Cloudflare D1 に保存し、運営者の Gmail に通知します。",
+    "spam": "自動投稿を防ぐため、フォームでは Cloudflare Turnstile を使用します。認証のために Cloudflare が IP アドレスやブラウザの情報を処理します。",
+    "feedbackLink": "ゲームのフォームを開く",
+    "turnstile": "Cloudflare のプライバシー情報",
+    "sentry": "Sentry のプライバシー情報",
+    "region": "ブラウザに選択が保存されていない場合、配信事業者の Cloudflare が接続元の IP アドレスから日本と判定したときは、選択前から Google Analytics による計測を行います。日本以外や地域が不明なときは、許可するまで計測しません。すでに計測を拒否した場合は、地域を問わずその選択を優先します。",
+    "delivery": "Cloudflare はサイトの配信時にリクエストを処理します。Google Analytics の設定にかかわらず、配信状況を把握するため、ページの配信件数やアクセス元の国別の集計を利用します。"
   },
   "en": {
     "title": "Privacy policy",
     "intro": "This policy covers the portfolio and K206 GAMES operated by kokoichi206.",
-    "storage": "The portfolio stores your theme in your browser. Games store personal bests and your analytics preference there. Clearing site data removes saved records and settings.",
-    "analytics": "With your permission, K206 GAMES uses Google Analytics cookies to understand page views, referrals, game starts and results to improve the games.",
+    "storage": "The portfolio stores your theme in your browser. Games store personal bests, recently played games and your analytics preference there. Clearing site data removes saved records and settings.",
+    "analytics": "K206 GAMES uses Google Analytics to improve the games. When analytics is on, we send Google a cookie identifier that distinguishes browsers, page and referral information, device and browser details, game starts and results. Ad personalization is disabled for game analytics.",
     "ads": "Where Google AdSense ads are shown, third-party vendors including Google may use cookies to serve ads based on earlier visits to this and other sites. You can disable personalized ads from Google and its partners in the ad settings below.",
     "settings": "Google ad settings",
     "policy": "How Google uses data",
@@ -31,6 +40,15 @@
     "games": "Open the games index",
     "contactTitle": "Contact",
     "contact": "For privacy questions, contact me on X.",
-    "withdraw": "Withdraw permission at any time under 計測設定 on the games index."
+    "withdraw": "You can stop analytics at any time in Analytics (計測設定) on the games index. This removes game analytics cookies and stops further measurement and error reporting. It does not erase data already sent.",
+    "errors": "Only if you explicitly allow analytics including error reporting, we send game identifiers, error types, stack traces (including file names, function names and line numbers) and paths of resources that failed to load to Sentry to investigate problems with games and the index. We exclude exception messages and shared link parameters. We do not record your screen or use Sentry on the feedback form.",
+    "feedbackTitle": "Game feedback and bug reports",
+    "feedback": "We use your submission and optional email address to improve games and respond to inquiries. If you choose to include device and browser information in a bug report, we also receive your browser’s User-Agent. We store submissions in Cloudflare D1 and send notifications to the operator’s Gmail inbox.",
+    "spam": "The form uses Cloudflare Turnstile to prevent automated submissions. Cloudflare processes your IP address and browser information for verification.",
+    "feedbackLink": "Open the game feedback form (Japanese)",
+    "turnstile": "Cloudflare privacy information",
+    "sentry": "Sentry privacy information",
+    "region": "If your browser has no saved choice, Google Analytics starts before you choose only when our hosting provider Cloudflare identifies your connection as coming from Japan based on its IP address. Outside Japan or when the location is unknown, we wait for permission. A saved refusal always takes priority, wherever you connect from.",
+    "delivery": "Cloudflare processes requests to deliver the site. Regardless of your Google Analytics choice, we use aggregate page delivery counts and country breakdowns to monitor traffic."
   }
 }
